@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: verilog-risk-review
+Version: 0.1.0
+Summary: LLM-assisted Verilog risk discovery system
+Requires-Python: >=3.11
+Requires-Dist: PyYAML>=6.0
+Provides-Extra: ui
+Requires-Dist: streamlit>=1.37; extra == "ui"

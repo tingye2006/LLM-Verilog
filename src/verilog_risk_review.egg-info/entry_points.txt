@@ -1,0 +1,2 @@
+[console_scripts]
+verilog-risk-review = verilog_review.cli:main

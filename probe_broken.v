@@ -1,0 +1,1 @@
+module broken; always @(posedge clk) begin q <= d end endmodule

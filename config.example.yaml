@@ -1,0 +1,68 @@
+﻿# Verilog 风险发现系统示例配置
+#
+# 使用方式：
+# python -m verilog_review <你的 Verilog 文件或目录> --config config.example.yaml
+
+openai:
+  # 使用的模型名称
+  model: gpt-4.1-mini
+  # 推荐留空，并通过 api_key_env 从环境变量读取 API Key
+  api_key:
+  # 推荐配置方式：指定保存 OpenAI API Key 的环境变量名
+  api_key_env: OPENAI_API_KEY
+  # OpenAI 或兼容中转服务根地址
+  base_url: https://api.openai.com
+  # 当前使用的 wire API
+  wire_api: responses
+  # 单次请求超时（秒）
+  timeout_seconds: 30
+  # 最大重试次数
+  max_retries: 2
+  # 温度，越低越稳定
+  temperature: 0.1
+
+output:
+  # 输出目录
+  output_dir: outputs
+
+verible:
+  # 是否启用 Verible lint
+  enabled: true
+  # 可显式指定 verible-verilog-lint 的绝对路径；为空时尝试从 PATH 查找
+  lint_binary:
+  # lint 超时时间（秒）
+  timeout_seconds: 15
+  # 是否优先使用 Verible lint
+  prefer_lint: true
+
+rules:
+  latch_risk:
+    enabled: true
+    severity: high
+    confidence_threshold: 0.75
+
+  blocking_nonblocking:
+    enabled: true
+    severity: medium
+    confidence_threshold: 0.7
+
+  sensitivity_list:
+    enabled: true
+    severity: medium
+    confidence_threshold: 0.65
+
+  multi_driver:
+    enabled: true
+    severity: high
+    confidence_threshold: 0.8
+
+  procedural_assignment_to_wire:
+    enabled: true
+    severity: high
+    confidence_threshold: 0.85
+
+  async_timing_candidate:
+    enabled: true
+    severity: medium
+    confidence_threshold: 0.7
+    candidate_only: true
