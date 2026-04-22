@@ -1,0 +1,37 @@
+.worktrees/
+
+# Local configuration
+config.yaml
+.env
+.env.*
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Generated outputs and local scratch data
+outputs/
+outputs-test_verilog/
+tmp_*/
+test-eda/
+
+# IDE / OS noise
+.DS_Store
+Thumbs.db
